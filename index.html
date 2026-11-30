@@ -3,103 +3,61 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ocean Fleet — Luxury Yachts</title>
+<title>Ocean Fleet - Live Availability</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-:root{--navy:#071425;--navy2:#0d2340;--navy3:#12315a;--gold:#c9a96e;--gold2:#e8c88a;--paper:#f6f3ec;--muted:#9aa7bd;--green:#16a34a;--red:#dc2626}
-body{background:var(--navy);color:var(--paper);font-family:'Inter',system-ui,sans-serif;min-height:100vh}
-h1,h2{font-family:'Cormorant Garamond',serif;letter-spacing:-0.02em}
-header{border-bottom:1px solid rgba(201,169,110,0.18);background:linear-gradient(180deg,rgba(13,35,64,0.9),rgba(7,20,37,0.9));backdrop-filter:blur(12px);position:sticky;top:0;z-index:10}
-.head{max-width:1200px;margin:0 auto;padding:18px 20px;display:flex;justify-content:space-between;align-items:center}
-.brand{display:flex;gap:12px;align-items:center}
-.logo{width:40px;height:40px;border:1px solid var(--gold);display:grid;place-items:center;border-radius:10px;color:var(--gold);font-family:'Cormorant Garamond';font-size:22px}
-.brand b{font-family:'Cormorant Garamond';font-size:22px;letter-spacing:0.04em}
-.brand span{font-size:10px;letter-spacing:0.28em;text-transform:uppercase;color:var(--gold);display:block;margin-top:2px}
-.admin-link{border:1px solid rgba(201,169,110,0.3);color:var(--gold);padding:9px 16px;border-radius:999px;font-size:13px;text-decoration:none;letter-spacing:0.06em}
-.admin-link:hover{background:var(--gold);color:var(--navy)}
-.hero{max-width:1200px;margin:0 auto;padding:64px 20px 28px}
-.hero h1{font-size:clamp(36px,7vw,72px);line-height:0.92;font-weight:600}
-.hero h1 i{color:var(--gold);font-style:normal}
-.hero p{margin-top:18px;color:var(--muted);max-width:520px;line-height:1.6;font-size:15px}
-.hero .line{width:80px;height:1px;background:var(--gold);margin-top:22px}
-.grid{max-width:1200px;margin:0 auto;padding:24px 20px 80px;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
-.card{background:linear-gradient(180deg,rgba(18,49,90,0.6),rgba(10,28,55,0.9));border:1px solid rgba(201,169,110,0.14);border-radius:18px;overflow:hidden;transition:transform .2s,border-color .2s}
-.card:hover{transform:translateY(-3px);border-color:rgba(201,169,110,0.35)}
-.img{height:200px;background:var(--navy2);position:relative;overflow:hidden}
-.img img{width:100%;height:100%;object-fit:cover}
-.badge{position:absolute;top:14px;left:14px;padding:6px 12px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase}
-.badge.vacant{background:var(--green);color:white}
-.badge.booked{background:var(--red);color:white}
-.info{padding:18px 18px 16px}
-.info h3{font-size:20px;margin-bottom:6px}
-.meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
-.meta span{font-size:12px;color:var(--muted);border:1px solid rgba(255,255,255,0.1);padding:5px 9px;border-radius:999px}
-.price{margin-top:14px;display:flex;justify-content:space-between;align-items:center}
-.price b{color:var(--gold2);font-size:18px}
-.price small{color:var(--muted);font-size:12px}
-.loading, .empty{grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--muted);border:1px dashed rgba(201,169,110,0.2);border-radius:18px}
-footer{border-top:1px solid rgba(201,169,110,0.12);text-align:center;padding:28px;color:var(--muted);font-size:13px}
-@media(max-width:600px){.head{padding:14px 16px}.hero{padding:36px 16px 20px}.grid{padding:16px 16px 60px;grid-template-columns:1fr}}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,system-ui,sans-serif}
+body{background:#060d1a;color:#e8eef8;min-height:100vh}
+header{padding:20px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1a2a44;background:#0a152a}
+.logo{display:flex;align-items:center;gap:12px}
+.logo-box{width:44px;height:44px;border:1.5px solid #c9a86a;border-radius:12px;display:grid;place-items:center;color:#c9a86a;font-size:22px}
+h1{font-size:20px;letter-spacing:1px} h1 small{display:block;font-size:11px;letter-spacing:3px;color:#c9a86a;opacity:.8}
+.admin-btn{background:#c9a86a;color:#000;padding:10px 22px;border-radius:30px;font-weight:700;text-decoration:none;font-size:14px}
+.hero{padding:28px 20px;max-width:1100px;margin:auto}
+.hero h2{font-size:38px;line-height:1.1;max-width:420px} .hero h2 span{color:#c9a86a}
+.hero p{margin-top:14px;color:#8aa0c2;max-width:500px;line-height:1.5}
+.live{display:inline-flex;align-items:center;gap:8px;margin-top:18px;background:#0f2a1f;padding:6px 14px;border-radius:20px;font-size:12px;color:#7de2a8;border:1px solid #1a4a2f}
+.dot{width:8px;height:8px;background:#22c55e;border-radius:50%;animation:pulse 1.5s infinite}
+@keyframes pulse{0%{opacity:1} 50%{opacity:.3} 100%{opacity:1}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;padding:16px;max-width:1100px;margin:auto}
+.card{background:linear-gradient(180deg,#12233f,#0b162c);border:1px solid #1e335a;border-radius:18px;padding:18px;position:relative}
+.badge{position:absolute;top:14px;right:14px;padding:6px 14px;border-radius:20px;font-size:11px;font-weight:800;letter-spacing:1px}
+.vacant{background:#22c55e;color:#fff} .booked{background:#ef4444;color:#fff}
+.name{font-size:18px;font-weight:700;margin-bottom:4px} .meta{font-size:13px;color:#8aa0c2;line-height:1.7}
+footer{padding:30px;text-align:center;border-top:1px solid #1a2a44;margin-top:30px;color:#5a6a85;font-size:12px} footer a{color:#c9a86a}
+.loading{grid-column:1/-1;text-align:center;padding:60px;color:#6b7fa3;border:1px dashed #1e335a;border-radius:16px}
 </style>
 </head>
 <body>
 <header>
-  <div class="head">
-    <div class="brand"><div class="logo">O</div><div><b>OCEAN FLEET</b><span>Luxury Yachts • Karachi</span></div></div>
-    <a class="admin-link" href="admin.html">ADMIN</a>
-  </div>
+<div class="logo"><div class="logo-box">O</div><h1>OCEAN FLEET <small>LUXURY YACHTS • KARACHI</small></h1></div>
+<a class="admin-btn" href="admin.html">ADMIN</a>
 </header>
 <div class="hero">
-  <h1>Curated <i>Ocean</i><br/>Experiences</h1>
-  <p>Private fleet of luxury yachts and cruisers. Real-time availability from Supabase — green means ready to sail.</p>
-  <div class="line"></div>
+<h2>Curated <span>Ocean</span> Experiences</h2>
+<p>Private fleet of luxury yachts and cruisers. Real-time availability from Supabase — green means ready to sail.</p>
+<div class="live"><div class="dot"></div> Live from Supabase • Karachi</div>
 </div>
 <div id="fleet" class="grid"><div class="loading">Loading fleet from Supabase...</div></div>
-<footer>Ocean Fleet © 2025 — Admin access via <a href="admin.html" style="color:var(--gold)">admin.html</a></footer>
-
+<footer>Ocean Fleet © 2025 — Admin access via <a href="admin.html">admin.html</a></footer>
 <script>
-const SUPABASE_URL = 'https://zfwcjfaobycmgrwemotf.supabase.co';
-const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inpmd2NqZmFvYnljbWdyd2Vtb3RmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjMwMDEzMDIsImV4cCI6MjA3ODU3NzMwMn0.GoTm3a_dIDsD4b141fUduVpCnBsNVq67tjHHdiI_oXs';
-const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
-async function loadFleet(){
-  const grid = document.getElementById('fleet');
-  try{
-    const { data, error } = await supabaseClient.from('luxury_fleet').select('*').order('id', {ascending:true});
-    if(error) throw error;
-    if(!data || data.length===0){
-      grid.innerHTML = '<div class="empty">No yachts found. Add data in luxury_fleet table.</div>';
-      return;
-    }
-    grid.innerHTML = data.map(row=>{
-      const name = row.yacht_name || row.name || row.title || 'Yacht';
-      const type = row.category || row.type || 'Luxury Yacht';
-      const size = row.size || row.length || row.length_ft || '';
-      const price = row.price_per_day || row.price || row.rate || '';
-      const status = (row.status || 'vacant').toLowerCase();
-      const img = row.image_url || row.image || 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=800&q=80';
-      const isVacant = status.includes('vacant') || status.includes('available') || status==='free';
-      return '<div class="card">'+
-        '<div class="img"><img src="'+img+'" onerror="this.src=\'https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=800\'" alt="'+name+'"><div class="badge '+(isVacant?'vacant':'booked')+'">'+(isVacant?'Vacant':'Booked')+'</div></div>'+
-        '<div class="info"><h3>'+name+'</h3><div class="meta"><span>'+type+'</span>'+(size?'<span>'+size+' FT</span>':'')+'</div><div class="price"><div><b>'+(price?price:'$ —')+'</b><br><small>per day</small></div><small style="color:var(--muted)">ID: '+row.id+'</small></div></div>'+
-      '</div>';
-    }).join('');
-  }catch(e){
-    grid.innerHTML = '<div class="empty">Error: '+e.message+'</div>';
-    console.error(e);
-  }
+const SUPA_URL='https://zfwcjfaobycmgrwemotf.supabase.co';
+const SUPA_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inpmd2NqZmFvYnljbWdyd2Vtb3RmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYwMDIwMDEsImV4cCI6MjExMTU3ODAwMX0.GoTm3a_dIDsD4b141fUduVpCnBsNVq67tjHHdiI_oXs';
+const client=window.supabase.createClient(SUPA_URL,SUPA_KEY);
+async function load(){
+ const {data,error}=await client.from('luxury_fleet').select('*').order('id');
+ const el=document.getElementById('fleet');
+ if(error){el.innerHTML='<div class=loading>Error: '+error.message+'</div>';return;}
+ if(!data||!data.length){el.innerHTML='<div class=loading>No yachts found. Add in Supabase luxury_fleet</div>';return;}
+ el.innerHTML=data.map(y=>`
+  <div class="card">
+   <span class="badge ${y.status==='Booked'?'booked':'vacant'}">${y.status||'Vacant'}</span>
+   <div class="name">${y.name}</div>
+   <div class="meta">Type: ${y.type||'Yacht'}<br>Length: ${y.length||'-'}<br>Guests: ${y.guests||y.guest_capacity||'-'}<br>ID: ${y.id}</div>
+  </div>`).join('');
 }
-
-loadFleet();
-
-// Realtime
-try{
-  supabaseClient.channel('fleet-changes')
-  .on('postgres_changes', {event:'*', schema:'public', table:'luxury_fleet'}, ()=> loadFleet())
-  .subscribe();
-}catch(e){ console.log('Realtime error', e); }
+load();
+client.channel('fleet').on('postgres_changes',{event:'*',schema:'public',table:'luxury_fleet'},load).subscribe();
 </script>
 </body>
 </html>
