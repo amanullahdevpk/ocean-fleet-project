@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin - Ocean Fleet</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,system-ui}
+body{background:#060d1a;color:#e8eef8;padding:16px}
+h1{text-align:center;margin:16px 0} .stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;max-width:600px;margin:0 auto 14px}
+.stat{background:#12233f;border:1px solid #1e335a;border-radius:12px;padding:12px;text-align:center} .stat b{font-size:22px;display:block}
+.controls{max-width:600px;margin:0 auto 12px;display:flex;gap:8px;flex-wrap:wrap} .controls input{flex:2;padding:10px 12px;border-radius:10px;border:1px solid #1e335a;background:#0f1f36;color:#fff}
+.controls button{padding:10px 14px;border-radius:10px;border:1px solid #1e335a;background:#1e3a5f;color:#fff;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;max-width:900px;margin:auto}
+.card{background:#12233f;border:1px solid #1e335a;border-radius:14px;padding:14px}
+.badge{padding:4px 10px;border-radius:20px;font-size:11px;font-weight:700} .vacant{background:#22c55e;color:#fff} .booked{background:#ef4444;color:#fff}
+.btn{width:100%;margin-top:10px;padding:12px;border-radius:10px;border:0;font-weight:700;cursor:pointer} .btn-v{background:#22c55e;color:#fff} .btn-b{background:#ef4444;color:#fff}
+</style>
+</head>
+<body>
+<h1>⚓ Fleet Admin</h1>
+<div class="stats"><div class="stat"><b id="total">0</b>Total</div><div class="stat"><b id="vacant">0</b>Vacant</div><div class="stat"><b id="booked">0</b>Booked</div></div>
+<div class="controls"><input id="search" placeholder="Search..."><button onclick="filter='All';render()">All</button><button onclick="filter='Vacant';render()">Vacant</button><button onclick="filter='Booked';render()">Booked</button></div>
+<div id="fleet" class="grid"></div>
+<script>
+const SUPA_URL='https://zfwcjfaobycmgrwemotf.supabase.co'; const SUPA_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inpmd2NqZmFvYnljbWdyd2Vtb3RmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYwMDIwMDEsImV4cCI6MjExMTU3ODAwMX0.GoTm3a_dIDsD4b141fUduVpCnBsNVq67tjHHdiI_oXs';
+const client=window.supabase.createClient(SUPA_URL,SUPA_KEY);
+let all=[]; let filter='All';
+async function load(){ const {data,error}=await client.from('luxury_fleet').select('*').order('id'); if(error){document.getElementById('fleet').innerHTML=error.message;return;} all=data||[]; render();}
+function render(){
+ let list=all; const q=document.getElementById('search').value.toLowerCase();
+ if(q) list=list.filter(x=>x.name.toLowerCase().includes(q));
+ if(filter!='All') list=list.filter(x=>x.status==filter);
+ document.getElementById('total').textContent=all.length;
+ document.getElementById('vacant').textContent=all.filter(x=>x.status=='Vacant').length;
+ document.getElementById('booked').textContent=all.filter(x=>x.status=='Booked').length;
+ document.getElementById('fleet').innerHTML=list.map(y=>`
+  <div class="card"><div style="display:flex;justify-content:space-between"><b>${y.name}</b><span class="badge ${y.status=='Booked'?'booked':'vacant'}">${y.status}</span></div>
+  <small style="color:#8aa0c2">${y.type||''} • ${y.length||''} • Guests ${y.guests||y.guest_capacity||'-'}</small>
+  <button class="btn ${y.status=='Booked'?'btn-v':'btn-b'}" onclick="toggleStatus(${y.id},'${y.status}')">${y.status=='Booked'?'Mark Vacant':'Mark Booked'}</button></div>`).join('');
+}
+async function toggleStatus(id,cur){ const ns=cur=='Booked'?'Vacant':'Booked'; const {error}=await client.from('luxury_fleet').update({status:ns}).eq('id',id); if(error) alert(error.message); else load();}
+document.getElementById('search').addEventListener('input',render);
+load();
+client.channel('admin').on('postgres_changes',{event:'*',schema:'public',table:'luxury_fleet'},load).subscribe();
+</script>
+</body>
+</html>
