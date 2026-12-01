@@ -1,63 +1,10 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ocean Fleet - Live Availability</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,system-ui,sans-serif}
-body{background:#060d1a;color:#e8eef8;min-height:100vh}
-header{padding:20px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1a2a44;background:#0a152a}
-.logo{display:flex;align-items:center;gap:12px}
-.logo-box{width:44px;height:44px;border:1.5px solid #c9a86a;border-radius:12px;display:grid;place-items:center;color:#c9a86a;font-size:22px}
-h1{font-size:20px;letter-spacing:1px} h1 small{display:block;font-size:11px;letter-spacing:3px;color:#c9a86a;opacity:.8}
-.admin-btn{background:#c9a86a;color:#000;padding:10px 22px;border-radius:30px;font-weight:700;text-decoration:none;font-size:14px}
-.hero{padding:28px 20px;max-width:1100px;margin:auto}
-.hero h2{font-size:38px;line-height:1.1;max-width:420px} .hero h2 span{color:#c9a86a}
-.hero p{margin-top:14px;color:#8aa0c2;max-width:500px;line-height:1.5}
-.live{display:inline-flex;align-items:center;gap:8px;margin-top:18px;background:#0f2a1f;padding:6px 14px;border-radius:20px;font-size:12px;color:#7de2a8;border:1px solid #1a4a2f}
-.dot{width:8px;height:8px;background:#22c55e;border-radius:50%;animation:pulse 1.5s infinite}
-@keyframes pulse{0%{opacity:1} 50%{opacity:.3} 100%{opacity:1}}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;padding:16px;max-width:1100px;margin:auto}
-.card{background:linear-gradient(180deg,#12233f,#0b162c);border:1px solid #1e335a;border-radius:18px;padding:18px;position:relative}
-.badge{position:absolute;top:14px;right:14px;padding:6px 14px;border-radius:20px;font-size:11px;font-weight:800;letter-spacing:1px}
-.vacant{background:#22c55e;color:#fff} .booked{background:#ef4444;color:#fff}
-.name{font-size:18px;font-weight:700;margin-bottom:4px} .meta{font-size:13px;color:#8aa0c2;line-height:1.7}
-footer{padding:30px;text-align:center;border-top:1px solid #1a2a44;margin-top:30px;color:#5a6a85;font-size:12px} footer a{color:#c9a86a}
-.loading{grid-column:1/-1;text-align:center;padding:60px;color:#6b7fa3;border:1px dashed #1e335a;border-radius:16px}
-</style>
-</head>
-<body>
-<header>
-<div class="logo"><div class="logo-box">O</div><h1>OCEAN FLEET <small>LUXURY YACHTS • KARACHI</small></h1></div>
-<a class="admin-btn" href="admin.html">ADMIN</a>
-</header>
-<div class="hero">
-<h2>Curated <span>Ocean</span> Experiences</h2>
-<p>Private fleet of luxury yachts and cruisers. Real-time availability from Supabase — green means ready to sail.</p>
-<div class="live"><div class="dot"></div> Live from Supabase • Karachi</div>
-</div>
-<div id="fleet" class="grid"><div class="loading">Loading fleet from Supabase...</div></div>
-<footer>Ocean Fleet © 2025 — Admin access via <a href="admin.html">admin.html</a></footer>
-<script>
-const SUPA_URL='https://zfwcjfaobycmgrwemotf.supabase.co';
-const SUPA_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inpmd2NqZmFvYnljbWdyd2Vtb3RmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYwMDIwMDEsImV4cCI6MjExMTU3ODAwMX0.GoTm3a_dIDsD4b141fUduVpCnBsNVq67tjHHdiI_oXs';
-const client=window.supabase.createClient(SUPA_URL,SUPA_KEY);
-async function load(){
- const {data,error}=await client.from('luxury_fleet').select('*').order('id');
- const el=document.getElementById('fleet');
- if(error){el.innerHTML='<div class=loading>Error: '+error.message+'</div>';return;}
- if(!data||!data.length){el.innerHTML='<div class=loading>No yachts found. Add in Supabase luxury_fleet</div>';return;}
- el.innerHTML=data.map(y=>`
-  <div class="card">
-   <span class="badge ${y.status==='Booked'?'booked':'vacant'}">${y.status||'Vacant'}</span>
-   <div class="name">${y.name}</div>
-   <div class="meta">Type: ${y.type||'Yacht'}<br>Length: ${y.length||'-'}<br>Guests: ${y.guests||y.guest_capacity||'-'}<br>ID: ${y.id}</div>
-  </div>`).join('');
-}
-load();
-client.channel('fleet').on('postgres_changes',{event:'*',schema:'public',table:'luxury_fleet'},load).subscribe();
-</script>
-</body>
-</html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" ... />
+    <title>Ocean Fleet - Live Availability</title>
+    <script src="/ocean-fleet-project/assets/index-Ca5zdyDo.js">
+    <link rel="stylesheet" href="/.../index-KBeRFjCC.css">
+  </head>
+  <body><div id="root"></div></body>
